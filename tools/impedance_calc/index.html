@@ -1,0 +1,110 @@
+<html>
+
+<body>
+    Time period: <h1 id="timep"></h1><br>
+    Frequency: <input id="freq"></br></br>
+    Z: <input id="imp">Hold<input id="imp_hold" type="checkbox"></br>
+    Capacitance: <input id="cap"></br>
+    Inductance: <input id="ind"></br>
+
+</body>
+<script>
+    var freq = document.getElementById("freq");
+    var imp = document.getElementById("imp");
+    var imp_hold = document.getElementById("imp_hold");
+    var cap = document.getElementById("cap");
+    var ind = document.getElementById("ind");
+    var timep = document.getElementById("timep");
+    
+
+    freq.value = "433e6";
+    // imp.value = "50";
+
+    freq.onchange = function () {
+        let f = eval(freq.value);
+        let z = eval(imp.value);
+        let w = (2 * Math.PI * f);
+
+        cap.value = (1 / (w * z));
+        ind.value = z / w;
+
+        let t = Number(1 / f);
+        let suffix = "s";
+        //picosecond
+        if(t <= 1e-15) {
+            t *= 1e15;
+            suffix = "fs";
+        }
+        //picosecond
+        if(t >= 1e-12 && t < 1e-9) {
+            t *= 1e12;
+            suffix = "ps";
+        }
+        //nanosecond
+        if(t >= 1e-9 && t < 1e-6) {
+            t *= 1e9;
+            suffix = "ns";
+        }
+        //microsecond
+        if(t >= 1e-6 && t < 1e-3) {
+            t *= 1e6;
+            suffix = "us";
+        }
+        //millisecond
+        if(t >= 1e-3 && t < 1) {
+            t *= 1e3;
+            suffix = "ms";
+        }
+
+        timep.innerHTML = t.toFixed(3).toString() + " " + suffix;
+        
+    }
+
+    imp.onchange = function () {
+        let f = eval(freq.value);
+        let z = eval(imp.value);
+        let w = (2 * Math.PI * f);
+
+        cap.value = (1 / (w * z));
+        ind.value = z / w;
+    }
+
+    cap.onchange = function () {
+        let f = eval(freq.value);
+        let w = (2 * Math.PI * f);
+        let c = eval(cap.value);
+        let z = eval(imp.value);
+
+        let hold = imp_hold.checked;
+        //if impedance is not to be held, we calculate impedance first, then inductance
+        if (!hold) {
+            let z = (1 / (w * c));
+            imp.value = z;
+        }
+        //finally calculating inductance
+        let l = (z / w);
+        ind.value = l;
+    }
+
+    ind.onchange = function () {
+        let f = eval(freq.value);
+        let w = (2 * Math.PI * f);
+        let l = eval(ind.value);
+        let z = eval(imp.value);
+
+
+        let hold = imp_hold.checked;
+        //if impedance is not to be held, we calculate impedance first, then capacitance
+        if (!hold) {
+            let z = (w * l);
+            imp.value = z;
+        }
+        //finally calculating capacitance
+        let c = 1 / (w / z);
+        cap.value = c;
+    }
+
+
+</script>
+
+</html>

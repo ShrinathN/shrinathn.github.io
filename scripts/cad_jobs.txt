@@ -1,0 +1,24 @@
+asus_case|/home/shinu/Documents/C/AsusTufFx505Dy_new_case/AsusTufFx505Dy_new_case_fc1.FCStd
+asus_case_base|/home/shinu/Documents/C/AsusTufFx505Dy_new_case/AsusTufFx505Dy_new_case.FCStd
+asus_screen|/home/shinu/Documents/C/AsusTufFx505Dy_new_case/AsusTufFx505Dy_Screen.FCStd
+asus_trackpad|/home/shinu/Documents/C/AsusTufFx505Dy_new_case/AsusTufFx505Dy_new_case_trackpad_bracket.FCStd
+matx_case|/home/shinu/Documents/C/mATX_Case/Case.FCStd
+itx_case|/home/shinu/Documents/C/mATX_Case/ITX_Case.FCStd
+mitx_case|/home/shinu/Documents/C/mATX_Case/Attempt2/mITX_Case.FCStd
+thunderpad_enc|/home/shinu/Documents/C/ThunderPad_CAD/Enclosure.FCStd
+thunderpad_joy|/home/shinu/Documents/C/ThunderPad_CAD/Joystick_Attempt_3.FCStd
+knife|/home/shinu/Documents/C/Knife/naif2.FCStd
+blade|/home/shinu/Documents/C/blade/blade.FCStd
+epaper|/home/shinu/Documents/C/epaper_display/epaper_display.FCStd
+joystick|/home/shinu/Documents/CAD Stuff/Models/JoyStickModule/Joystick.FCStd
+wol_enc|/home/shinu/Documents/C/WakeOnLanESP32/Enclosure/WakeOnLanEnclosure.FCStd
+gearbox|/home/shinu/Documents/C/Racing_Sim/Gearbox/gearbox.FCStd
+indian_socket|/home/shinu/Documents/C/Indian-Modular-Standard/Socket_6A_2_position/socket_6A_2_position.FCStd
+sippy_enc|/home/shinu/Documents/C/Sippy/Enclosure/Sippy_Enclosure.FCStd
+goodtorch_enc|/home/shinu/Documents/C/goodtorch/Enclosure/goodtorch_enclosure.FCStd
+cob_led|/home/shinu/Documents/C/goodtorch/design_documents/cob_led_20w.FCStd
+macropad_enc|/home/shinu/Documents/C/MacroPad/Hardware/enclosure/dabba_v3.FCStd
+thermal_enc|/home/shinu/Documents/C/ThermalSampler/Enclosures/closed/dabba.FCStd
+ahem|/home/shinu/Documents/new_ideas/Ahem/ahemv2.FCStd
+ov7670|/home/shinu/Documents/C/LoRa_Satellite/Custom Parts/3D Models/OV7670_Module.FCStd
+sim800|/home/shinu/Documents/C/security_system2/security_system2_hardware/custom_parts/cad_models/SIM800L_module.FCStd

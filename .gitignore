@@ -1,0 +1,4 @@
+.cadtmp/
+.claude/
+__pycache__/
+QUESTIONS.md
