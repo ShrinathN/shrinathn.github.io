@@ -285,3 +285,10 @@ img { max-width: 100%; display: block; }
 .misc-list .ai-tag { font-style: normal; font-size: 11px; color: var(--ai); margin-left: 4px; }
 .misc-list a { color: var(--copper-2); }
 @media (max-width: 720px) { .misc-list { grid-template-columns: 1fr; } }
+
+/* small phones: hide the brand text and tighten header buttons so all three fit */
+@media (max-width: 480px) {
+  .brand > span:last-child { display: none; }
+  .nav-cta { gap: 6px; }
+  .nav-cta .btn { padding: 7px 10px; font-size: 13px; }
+}
