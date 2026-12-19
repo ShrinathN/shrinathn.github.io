@@ -110,10 +110,30 @@ def place_extra(fp):
     return fp[:m.start()] + new + fp[m.start() + e:]
 
 
+# Footprints whose 3D model faces the wrong way: (footprint name, model file) -> Z rotation.
+# ThunderPad's XKB U262 USB-C footprint borrows the GCT USB4105 model, which opens into the board.
+TURN = {('Connector_USB:USB_C_Receptacle_XKB_U262-16XN-4BVC11',
+         'USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step'): 180}
+
+
+def turn_model(fp):
+    for (fname, model), deg in TURN.items():
+        if f'"{fname}"' not in fp[:200]:
+            continue
+        m = re.search(r'\(model "[^"]*' + re.escape(model) + r'"', fp)
+        if m:
+            s, e = next(blocks(fp[m.start():], 'model'))
+            body = fp[m.start():m.start() + e]
+            body = re.sub(r'\(rotate \(xyz ([-\d.]+) ([-\d.]+) ([-\d.]+)\)\)',
+                          lambda r: f'(rotate (xyz {r.group(1)} {r.group(2)} {float(r.group(3)) + deg:g}))', body)
+            fp = fp[:m.start()] + body + fp[m.start() + e:]
+    return fp
+
+
 for head in ('footprint', 'module'):
     spans = list(blocks(out, head))
     for s0, e0 in reversed(spans):
-        out = out[:s0] + place_extra(out[s0:e0]) + out[e0:]
+        out = out[:s0] + turn_model(place_extra(out[s0:e0])) + out[e0:]
 open(dst, 'w', encoding='utf-8').write(out)
 print(f'{os.path.basename(src)}: {fixed} resolved, {len(missing)} missing')
 for m in sorted(set(missing)):
